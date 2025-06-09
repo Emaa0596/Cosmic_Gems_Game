@@ -103,21 +103,13 @@ personaje_camina = [ pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites
                      pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\Caminando\20.png")]
 
 personaje_camina_izquierda = girar_imagenes(personaje_camina, True, False)
-
 personaje_quieto = [pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\Animado\2.png")]
-
 personaje_salta = [pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\Saltando\4.png")]
-
 personaje_salta_izquierda = girar_imagenes(personaje_salta,True,False)
-
 personaje_agachado =[pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\Agachado\2.png")]
-
 personaje_vuela = [pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\vuela\vuela.png")]
-
 personaje_vuela_izquierda = girar_imagenes(personaje_vuela,True,False)
-
 personaje_vuela_arriba = [pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\vuela\vuela_arriba.png")]
-
 personaje_tira_poder = [pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\Tira_poder\0.png"),
                         pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\Tira_poder\0.png"),
                         pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\Tira_poder\0.png"),
@@ -165,9 +157,7 @@ personaje_herido = [pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\
                     pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\Muriendo\0.png")]
 
 personaje_gana = [pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\gana\gana.png")]
-
 personaje_quieto_izquierda = girar_imagenes(personaje_quieto,True,False)
-
 diccionario_personaje = {}
 diccionario_personaje["quieto"] = personaje_quieto
 diccionario_personaje["quieto_izquierda"] = personaje_quieto_izquierda
@@ -182,7 +172,6 @@ diccionario_personaje["vuela_arriba"] = personaje_vuela_arriba
 diccionario_personaje["tira_poder"] = personaje_tira_poder
 diccionario_personaje["herido"] = personaje_herido
 diccionario_personaje["gana"] = personaje_gana
-
 
 goblin_camina = [pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\Enemigo_goblin\0.png"),
                  pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\Enemigo_goblin\1.png"),
@@ -225,7 +214,6 @@ diccionario_goblin["camina_izquierda"] = goblin_camina_izquierda
 diccionario_goblin["quieto"] = goblin_quieto
 diccionario_goblin["salta"] = goblin_salta
 
-
 miner_globin_camina = [pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\miner_globin\0.png"),
                        pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\miner_globin\0.png"),
                        pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\miner_globin\0.png"),
@@ -261,9 +249,7 @@ miner_globin_camina = [pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprit
                        pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\miner_globin\11.png")]
 
 miner_globin_camina_izquierda = girar_imagenes(miner_globin_camina,True,False)
-
 miner_globin_quieto = [pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\miner_globin\12.png")]
-
 miner_globin_muere = [pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\miner_globin_muere\0.png"),
                       pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\miner_globin_muere\1.png"),
                       pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\miner_globin_muere\2.png"),
@@ -274,7 +260,6 @@ dic_miner_globin["camina"] = miner_globin_camina
 dic_miner_globin["camina_izquierda"] = miner_globin_camina_izquierda
 dic_miner_globin["muere"] = miner_globin_muere
 dic_miner_globin["quieto"] = miner_globin_quieto
-
 
 booger_gana = pygame.mixer.Sound(r"juego segundo parcial\Mi Pygame\Sprites\sonidos\Booger gana.wav")
 booger_vuela = pygame.mixer.Sound(r"juego segundo parcial\Mi Pygame\Sprites\sonidos\Booger vuela (Corto).wav")

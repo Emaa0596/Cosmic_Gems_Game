@@ -35,7 +35,6 @@ class Personaje:
         self.vuela = False
         self.disparo = False
         self.lista_proyectiles = []
-
         self.ganador = False
         self.nivel_actual = ""
         #self.ultimo_movimiento = ""
@@ -50,30 +49,24 @@ class Personaje:
         tiempo_actual = pygame.time.get_ticks()
         if tiempo_actual > self.tiempo_habilidad + self.tiempo_anterior:
             self.vuela = False
-
         match self.que_hace:       
             case "camina":
                 if not self.esta_saltando:
                     self.animar_personaje(pantalla,"camina")
                 self.mover(self.velocidad, pantalla, lista_plataformas,lista_items)  
-
             case "camina_izquierda":
                 if not self.esta_saltando:
                     self.animar_personaje(pantalla,"camina_izquierda")
                 self.mover(self.velocidad *-1, pantalla, lista_plataformas,lista_items)
-
             case "agachado": 
                 if not self.esta_saltando:
                     self.animar_personaje(pantalla,"agachado")
-
             case "quieto":
                 if not self.esta_saltando:
                     self.animar_personaje(pantalla,"quieto")
-
             case "quieto_izquierda":
                 if not self.esta_saltando:
                     self.animar_personaje(pantalla,"quieto_izquierda")
-
             case "salta":
                 if not self.esta_saltando or self.vuela:
                     self.esta_saltando = True
@@ -85,7 +78,6 @@ class Personaje:
                         self.vuela = True
                         self.potencia_salto = -5
                     self.desplazamiento_y = self.potencia_salto
-
             case "salta_derecha":
                 if not self.esta_saltando or self.vuela:
                     self.esta_saltando = True
@@ -100,7 +92,6 @@ class Personaje:
                         self.potencia_salto = -5
                     self.desplazamiento_y = self.potencia_salto
                 self.mover(self.velocidad, pantalla, lista_plataformas,lista_items)
-
             case "salta_izquierda":
                 if not self.esta_saltando or self.vuela:
                     self.esta_saltando = True
@@ -112,7 +103,6 @@ class Personaje:
                     else:
                         self.vuela = True
                         self.potencia_salto = -5
-
                     self.desplazamiento_y = self.potencia_salto
                 self.mover(self.velocidad *-1, pantalla, lista_plataformas,lista_items)
         
@@ -132,15 +122,12 @@ class Personaje:
         self.contador_pasos += 1
 
     def mover(self,velocidad, pantalla:pygame.Surface , lista_plataformas:list,lista_items):
-        
         nueva_posicion = self.rectangulo_principal.x + velocidad
         if nueva_posicion >= 0 and nueva_posicion <= (pantalla.get_width() - self.rectangulo_principal.width):
             for lado in self.lados:
-                self.lados[lado].x += velocidad
-                
+                self.lados[lado].x += velocidad  
         self.detectar_colisiones(lista_plataformas, lista_items)
         
-
     def aplicar_gravedad(self,pantalla:pygame.Surface,que_hace:str):
         if self.esta_saltando and not self.vuela:
             if que_hace == "camina_izquierda" or que_hace == "quieto_izquierda":
@@ -149,10 +136,8 @@ class Personaje:
                 self.animar_personaje(pantalla,"salta")
             elif que_hace == "salta_izquierda":
                 self.animar_personaje(pantalla,"salta_izquierda")
-
         if self.vuela and self.esta_saltando:
             if que_hace == "camina_izquierda":
-
                 dic_sonidos_booger["vuela"].play()
                 self.animar_personaje(pantalla,"vuela_izquierda")
             elif que_hace != "camina_izquierda" and que_hace != "salta_izquierda":
@@ -163,13 +148,10 @@ class Personaje:
                 dic_sonidos_booger["vuela"].set_volume(0.2)
                 dic_sonidos_booger["vuela"].play()
                 self.animar_personaje(pantalla,"vuela_izquierda")
-
         for lado in self.lados:
             self.lados[lado].y += self.desplazamiento_y
-    
         if self.desplazamiento_y + self.gravedad < self.limite_velocidad_caida:
             self.desplazamiento_y += self.gravedad
-
 
     def detectar_colisiones(self,lista_plataformas:list, lista_items):
 
@@ -178,26 +160,20 @@ class Personaje:
                 self.rectangulo_principal.bottom = plataforma.lados["top"].top 
                 self.lados = obtener_rectangulos(self.rectangulo_principal)
                 self.esta_saltando = False
-
             elif self.lados["right"].colliderect(plataforma.lados["left"]):
                 self.rectangulo_principal.right = plataforma.lados["left"].left
                 self.lados = obtener_rectangulos(self.rectangulo_principal)
-
             elif self.lados["left"].colliderect(plataforma.lados["right"]):
                 self.rectangulo_principal.left = plataforma.lados["right"].right
                 self.lados = obtener_rectangulos(self.rectangulo_principal)
-
             elif self.lados["top"].colliderect(plataforma.lados["bottom"]):
                 self.desplazamiento_y = self.limite_velocidad_caida
-
                 self.lados = obtener_rectangulos(self.rectangulo_principal)
-                
                 if plataforma.tiene_premio:
                     plataforma.premio_descubierto = True
                     plataforma.tiene_premio = False
                     plataforma.agregar_item(lista_items,self.nivel_actual)
        
-
     def lanzar_proyectil(self):
         x = None
         margen = 47
@@ -206,7 +182,6 @@ class Personaje:
             x = self.rectangulo_principal.right - margen
         elif self.que_hace == "camina_izquierda" or self.que_hace == "salta_izquierda" or self.que_hace == "quieto_izquierda":
             x = self.rectangulo_principal.left - 100 + margen
-        
         if x != None:
             dic_sonidos_booger["dispara"].play()
             self.lista_proyectiles.append(Disparo(x,y,self.que_hace))
@@ -240,4 +215,3 @@ class Personaje:
                                 dic_sonidos_booger["gana"].play()
                                 self.puntaje += 100
                                 self.ganador = True  
-

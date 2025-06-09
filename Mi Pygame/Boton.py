@@ -12,7 +12,6 @@ class Boton():
         if path_imagen_click != "":
             self.imagen_click = pygame.image.load(path_imagen_click)
             self.imagen_click = pygame.transform.scale(self.imagen_click,(self.ancho,self.alto))
-
         self.rectangulo = self.imagen.get_rect()
         self.rectangulo.x = self.pos_x
         self.rectangulo.y = self.pos_y

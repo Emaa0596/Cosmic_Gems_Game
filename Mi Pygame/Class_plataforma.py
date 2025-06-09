@@ -27,11 +27,9 @@ class Plataforma:
             self.limites_boss["tres"] = pygame.Rect(self.rectangulo.left + 975, self.rectangulo.top -8, 8, 8)
             self.limites_boss["cuatro"] = pygame.Rect(self.rectangulo.left + 1225, self.rectangulo.top -8, 8, 8)
 
-            
         self.lados = obtener_rectangulos(self.rectangulo)
         self.limite_derecho = pygame.Rect(self.rectangulo.right - 8, self.rectangulo.top -8, 8, 8)
         self.limite_izquierdo = pygame.Rect(self.rectangulo.left, self.rectangulo.top -8, 8, 8)
-
         self.tiene_premio = tiene_premio
         self.premio_descubierto = False
         self.path_premio = path_premio

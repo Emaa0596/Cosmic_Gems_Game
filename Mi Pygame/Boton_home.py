@@ -23,16 +23,13 @@ class Boton_home(Boton):
         self.rectangulo_icono_dos = self.icono_uno.get_rect()
         self.rectangulo_icono_dos.x = 576
         self.rectangulo_icono_dos.y = 140 +50
-
         self.rectangulo_icono_tres = self.icono_uno.get_rect()
         self.rectangulo_icono_tres.x = 635
         self.rectangulo_icono_tres.y = 200 +50
-
         self.rectangulo_imagen_click = self.imagen_click.get_rect()
         self.rectangulo_imagen_click.x = 305
         self.rectangulo_imagen_click.y = 412 + 50
         self.nivel_actual = ""
-
 
     def mostrar_ventana_home(self, tiempo_al_entrar, lista_niveles_superados):
         self.active = True
@@ -70,7 +67,6 @@ class Boton_home(Boton):
                                 return tiempo
                             else:
                                 self.ventana.blit(mensaje_niveles,(300,400))
-                        
                         elif self.rectangulo_icono_tres.collidepoint(click_position):
                             if lista_niveles_superados[2] == True:
                                 self.nivel_actual = "tres"
@@ -78,11 +74,9 @@ class Boton_home(Boton):
                                 return tiempo
                             else:
                                 self.ventana.blit(mensaje_niveles,(300,400))
-
                         elif self.rectangulo_imagen_click.collidepoint(click_position):
                             pygame.mixer.music.unpause()
                             self.active = False
-                    
         pygame.mixer.music.unpause()
         tiempo_de_pausado = pygame.time.get_ticks() - tiempo_al_entrar
         return tiempo_de_pausado

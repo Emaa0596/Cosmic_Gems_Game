@@ -10,15 +10,12 @@ class Disparo():
         self.rectangulo.centery = y
         self.direccion = direccion
 
-
     def actualizar(self, pantalla):
         if self.direccion == "camina" or self.direccion == "quieto" or self.direccion == "salta" or self.direccion == "salta_derecha":
             self.rectangulo.x += 30
         elif self.direccion == "camina_izquierda" or self.direccion == "salta_izquierda" or self.direccion == "quieto_izquierda":
             self.rectangulo.x -= 30
-
         pantalla.blit(self.superficie, self.rectangulo)
-
 
     @staticmethod
     def actualizar_proyectil(pantalla:pygame.Surface, lista_proyectiles:list, lista_enemigos:list, lista_plataformas:list, lista_items_actual):
@@ -31,7 +28,6 @@ class Disparo():
                     lista_proyectiles.pop(i)
                 except IndexError:
                     break
-
             for enemigo in lista_enemigos:
                 if proyectil.rectangulo.colliderect(enemigo.rectangulo_principal) and enemigo.tipo_enemigo != "boss":
                     dic_sonidos_enemigos["muere_globin"].play()
@@ -53,8 +49,6 @@ class Disparo():
                         lista_proyectiles.pop(i)
                     except IndexError:
                         break
-
-
             for plataforma in lista_plataformas:
                 if proyectil.rectangulo.colliderect(plataforma.rectangulo):
                     try:

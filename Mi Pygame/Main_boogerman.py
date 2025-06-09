@@ -16,16 +16,12 @@ pygame.init()
 pygame.mixer.init()
 PANTALLA = pygame.display.set_mode(TAMAÑO_PANTALLA)
 pygame.display.set_caption("The Cosmic Gems")
-
 icono = pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\items\picante.png")
 pygame.transform.scale(icono,(10,10))
 pygame.display.set_icon(icono)
-
 boton_pausa = Boton_pausa(PANTALLA,r"juego segundo parcial\Mi Pygame\Sprites\botones\pausa sf.png",(60,40),(40,0))
 boton_volumen = Boton_volumen(PANTALLA,r"juego segundo parcial\Mi Pygame\Sprites\botones\sound_sf.png",(50,40),(80,0),r"juego segundo parcial\Mi Pygame\Sprites\botones\sound off sf.png")
 boton_home = Boton_home(PANTALLA,r"juego segundo parcial\Mi Pygame\Sprites\botones\home sf.png",(50,40),(0,0),r"juego segundo parcial\Mi Pygame\Sprites\botones\home sf.png")
-
-
 nivel_uno_superado = False
 nivel_dos_superado = False
 nivel_tres_superado = False
@@ -42,11 +38,8 @@ if flag:
     tiempo_de_pausado = 0
 
 while flag:
-
     clock.tick(FPS)
-
     tiempo_actual = pygame.time.get_ticks() - tiempo_de_pausado
-
     tiempo_transcurrido = tiempo_actual - tiempo_inicial
     tiempo_reanudacion = 0
     tiempo_transcurrido = tiempo_transcurrido * 0.001
@@ -59,9 +52,7 @@ while flag:
     gemas_render = renderizar_texto(gemas,"Impact",(255,0,150),25)
     score = f"Score: {nivel_actual.mi_personaje.puntaje}"
     score_render = renderizar_texto(score,"Impact",(255,0,150),25)
-    
     nivel_actual.tiempo_actual = tiempo_actual
-
     eventos = pygame.event.get()
     for evento in eventos:
         if evento.type == pygame.QUIT:
