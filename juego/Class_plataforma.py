@@ -1,4 +1,5 @@
 import pygame
+from rutas import RUTA_SPRITES, ruta_sprite
 from Configuraciones import obtener_rectangulos
 from Items import *
 import random
@@ -38,11 +39,11 @@ class Plataforma:
         if self.premio_descubierto:
             match nivel_actual:
                 case "uno":
-                    superficie = pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\plataformas\madera.png")
+                    superficie = pygame.image.load(ruta_sprite(r"plataformas\madera.png"))
                 case "dos":
-                    superficie = pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\plataformas\gris.png")
+                    superficie = pygame.image.load(ruta_sprite(r"plataformas\gris.png"))
                 case "tres":
-                    superficie = pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\plataformas\verde.png")
+                    superficie = pygame.image.load(ruta_sprite(r"plataformas\verde.png"))
             self.superficie_plataforma = pygame.transform.scale(superficie,(self.ancho,self.alto))
 
     def girar_plataforma(self, flip_x:bool, flip_y:bool):
@@ -54,12 +55,12 @@ class Plataforma:
             que_item = random.choice(lista)
         match que_item:
             case "picante":
-                premio = Item(r"juego segundo parcial\Mi Pygame\Sprites\items\picante.png",(self.rectangulo.x + 5,self.rectangulo.y -49),(45,45),"picante")
+                premio = Item(ruta_sprite(r"items\picante.png"),(self.rectangulo.x + 5,self.rectangulo.y -49),(45,45),"picante")
             case "gema":
-                premio = Item(r"juego segundo parcial\Mi Pygame\Sprites\items\gema.png",(self.rectangulo.x + 16,self.rectangulo.y -25),(25,25),"gema")
+                premio = Item(ruta_sprite(r"items\gema.png"),(self.rectangulo.x + 16,self.rectangulo.y -25),(25,25),"gema")
             case "vida":
-                premio = Item(r"juego segundo parcial\Mi Pygame\Sprites\items\vida.png",(self.rectangulo.x + 16,self.rectangulo.y -25),(25,25),"vida")
+                premio = Item(ruta_sprite(r"items\vida.png"),(self.rectangulo.x + 16,self.rectangulo.y -25),(25,25),"vida")
             case "abrir_puerta":
-                premio = Item(r"juego segundo parcial\Mi Pygame\Sprites\plataformas\puerta_abierta.png",(self.rectangulo.x,self.rectangulo.y -8),(self.ancho,self.alto),"puerta")
+                premio = Item(ruta_sprite(r"plataformas\puerta_abierta.png"),(self.rectangulo.x,self.rectangulo.y -8),(self.ancho,self.alto),"puerta")
         self.cambiar_plataforma(nivel_actual)
         lista_items_actual.append(premio)

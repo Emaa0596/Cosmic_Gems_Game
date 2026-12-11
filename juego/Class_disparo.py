@@ -1,9 +1,10 @@
 import pygame
+from rutas import RUTA_SPRITES, ruta_sprite
 from Configuraciones import dic_sonidos_enemigos
 
 class Disparo():
     def __init__(self, x, y, direccion:str) -> None:
-        self.superficie = pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\Poder_moco\5.png")
+        self.superficie = pygame.image.load(ruta_sprite(r"Poder_moco\5.png"))
         self.superficie = pygame.transform.scale(self.superficie,(10,10))
         self.rectangulo = self.superficie.get_rect()
         self.rectangulo.x = x

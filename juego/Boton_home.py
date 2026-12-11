@@ -1,4 +1,5 @@
 import pygame,sys
+from rutas import RUTA_SPRITES, RUTA_RECURSOS_UI, ruta_sprite
 from Boton import Boton
 from Configuraciones import renderizar_texto
 
@@ -6,14 +7,14 @@ class Boton_home(Boton):
     def __init__(self, pantalla: pygame.Surface, path_imagen: str, tamaño: tuple, posicion: tuple, path_imagen_click=""):
         super().__init__(pantalla, path_imagen, tamaño, posicion, path_imagen_click)
         self.active = False
-        self.ventana = pygame.image.load(r"juego segundo parcial\Mi Pygame\Material_UI\Recursos\Window.png")
+        self.ventana = pygame.image.load(str(RUTA_RECURSOS_UI / "Window.png"))
         self.ventana = pygame.transform.scale(self.ventana,(800,500))
         self.rectangulo_ventana = self.ventana.get_rect()
         self.rectangulo_ventana.x = 250
         self.rectangulo_ventana.y = 50
-        self.icono_uno = pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\botones\1.png")
-        self.icono_dos = pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\botones\2.png")
-        self.icono_tres = pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\botones\3.png")
+        self.icono_uno = pygame.image.load(ruta_sprite(r"botones\1.png"))
+        self.icono_dos = pygame.image.load(ruta_sprite(r"botones\2.png"))
+        self.icono_tres = pygame.image.load(ruta_sprite(r"botones\3.png"))
         self.icono_uno = pygame.transform.scale(self.icono_uno,(50,50))
         self.icono_dos = pygame.transform.scale(self.icono_dos,(50,50))
         self.icono_tres = pygame.transform.scale(self.icono_tres,(50,50))

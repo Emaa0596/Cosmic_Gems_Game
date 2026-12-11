@@ -1,4 +1,5 @@
 import pygame
+from rutas import RUTA_RECURSOS_UI
 from pygame.locals import *
 
 from Material_UI.UI.GUI_button_image import *
@@ -18,7 +19,7 @@ class FormMenuScore(Form):
         self._margen_y = margen_y
         #Creo 2 labels y los agrego a la lista de widgets
         self.lista_widgets.append(
-            Label(screen=self._slave, x=margen_x+10,y=20,w=w/2-margen_x-10,h=50,text = "Jugador", font="Verdana",font_size=30,font_color=(255,255,255),path_image=r"juego segundo parcial\Mi Pygame\Material_UI\Recursos\bar.png"))
+            Label(screen=self._slave, x=margen_x+10,y=20,w=w/2-margen_x-10,h=50,text = "Jugador", font="Verdana",font_size=30,font_color=(255,255,255),path_image=str(RUTA_RECURSOS_UI / "bar.png")))
         self.lista_widgets.append(
             Label(screen=self._slave,
                  x=margen_x+10+w/2-margen_x-10,
@@ -27,7 +28,7 @@ class FormMenuScore(Form):
                 font="Verdana",
                 font_size=30,
                 font_color=(255,255,255),
-                path_image=r"juego segundo parcial\Mi Pygame\Material_UI\Recursos\bar.png"))
+                path_image=str(RUTA_RECURSOS_UI / "bar.png")))
         
         pos_inicial_y = margen_y
         
@@ -41,7 +42,7 @@ class FormMenuScore(Form):
                 cadena = f"{s}"
                 pos = Label(screen=self._slave, x=pos_inicial_x,y=pos_inicial_y,
                             w=w/2-margen_x,h=100,text = cadena, font="Verdana",font_size=30,
-                            font_color=(255,255,255),path_image=r"juego segundo parcial\Mi Pygame\Material_UI\Recursos\Table.png")
+                            font_color=(255,255,255),path_image=str(RUTA_RECURSOS_UI / "Table.png"))
                 self.lista_widgets.append(pos)
                 pos_inicial_x += w/2-margen_x
                 
@@ -67,7 +68,7 @@ class FormMenuScore(Form):
                                        font = "Verdana",
                                        font_size = 15,
                                        font_color = (0, 255, 0),
-                                       path_image = r"juego segundo parcial\Mi Pygame\Material_UI\Recursos\home.png")
+                                       path_image = str(RUTA_RECURSOS_UI / "home.png"))
         
 
         self.lista_widgets.append(self.boton_home)

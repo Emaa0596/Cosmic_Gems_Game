@@ -1,4 +1,5 @@
 import pygame
+from rutas import RUTA_SPRITES, ruta_sprite
 from Configuraciones import *
 import random
 from Class_personaje import Personaje,Disparo
@@ -90,9 +91,9 @@ class Enemigo(Personaje):
 
     def mostrar_premio_enemigo(self,lista_items_actual:list):
         if self.tipo_enemigo == "boss":
-            premio = Item(r"juego segundo parcial\Mi Pygame\Sprites\items\esmeralda.png",(self.rectangulo_principal.x,self.rectangulo_principal.y),(50,50),"esmeralda")
+            premio = Item(ruta_sprite(r"items\esmeralda.png"),(self.rectangulo_principal.x,self.rectangulo_principal.y),(50,50),"esmeralda")
         else:
-            premio = Item(r"juego segundo parcial\Mi Pygame\Sprites\items\gema.png",(self.rectangulo_principal.x,self.rectangulo_principal.y),(25,25),"gema")
+            premio = Item(ruta_sprite(r"items\gema.png"),(self.rectangulo_principal.x,self.rectangulo_principal.y),(25,25),"gema")
         lista_items_actual.append(premio)    
 
     def reciclar_enemigo(self, pantalla):

@@ -1,4 +1,5 @@
 import pygame, sys
+from rutas import RUTA_SPRITES, ruta_sprite
 from Configuraciones import renderizar_texto, dic_sonidos_booger,pausar,mostrar_intro,generar_csv
 from Boton_pausa import Boton_pausa
 from Boton_volumen import Boton_volumen
@@ -16,12 +17,12 @@ pygame.init()
 pygame.mixer.init()
 PANTALLA = pygame.display.set_mode(TAMAÑO_PANTALLA)
 pygame.display.set_caption("The Cosmic Gems")
-icono = pygame.image.load(r"juego segundo parcial\Mi Pygame\Sprites\items\picante.png")
+icono = pygame.image.load(ruta_sprite(r"items\picante.png"))
 pygame.transform.scale(icono,(10,10))
 pygame.display.set_icon(icono)
-boton_pausa = Boton_pausa(PANTALLA,r"juego segundo parcial\Mi Pygame\Sprites\botones\pausa sf.png",(60,40),(40,0))
-boton_volumen = Boton_volumen(PANTALLA,r"juego segundo parcial\Mi Pygame\Sprites\botones\sound_sf.png",(50,40),(80,0),r"juego segundo parcial\Mi Pygame\Sprites\botones\sound off sf.png")
-boton_home = Boton_home(PANTALLA,r"juego segundo parcial\Mi Pygame\Sprites\botones\home sf.png",(50,40),(0,0),r"juego segundo parcial\Mi Pygame\Sprites\botones\home sf.png")
+boton_pausa = Boton_pausa(PANTALLA,ruta_sprite(r"botones\pausa sf.png"),(60,40),(40,0))
+boton_volumen = Boton_volumen(PANTALLA,ruta_sprite(r"botones\sound_sf.png"),(50,40),(80,0),ruta_sprite(r"botones\sound off sf.png"))
+boton_home = Boton_home(PANTALLA,ruta_sprite(r"botones\home sf.png"),(50,40),(0,0),ruta_sprite(r"botones\home sf.png"))
 nivel_uno_superado = False
 nivel_dos_superado = False
 nivel_tres_superado = False
@@ -215,7 +216,7 @@ while flag:
     
     if tiempo < 16 and tiempo > 13: 
         for plataforma in nivel_actual.plataformas:
-            if plataforma.path_premio == r"juego segundo parcial\Mi Pygame\Sprites\plataformas\puerta_abierta.png":
+            if plataforma.path_premio == ruta_sprite(r"plataformas\puerta_abierta.png"):
                 plataforma.premio_descubierto = True
                 plataforma.tiene_premio = False
                 plataforma.agregar_item(nivel_actual.lista_items,nivel_actual.nivel_actual,"abrir_puerta")

@@ -1,4 +1,5 @@
 import pygame
+from rutas import RUTA_SPRITES, RECURSOS_UI, ruta_sprite
 from pygame.locals import *
 
 from Material_UI.UI.GUI_button import *
@@ -23,7 +24,7 @@ class FormPrueba(Form):
 
         pygame.mixer.init()
 
-        pygame.mixer.music.load(r"juego segundo parcial\Mi Pygame\Sprites\sonidos\3.wav")
+        pygame.mixer.music.load(ruta_sprite(r"sonidos\3.wav"))
         pygame.mixer.music.set_volume(self.volumen)
         pygame.mixer.music.play(-1)
         self.txt_nombre = TextBox(self._slave, 
@@ -49,12 +50,12 @@ class FormPrueba(Form):
                                      "blue", "white")
 
         self.label_volumen = Label(self._slave, 650, 190, 100, 50, 
-                                   "20%", "Comic Sans", 15, "white", r"juego segundo parcial\Mi Pygame\Material_UI\Recursos\Table.png")
+                                   "20%", "Comic Sans", 15, "white", str(RUTA_RECURSOS_UI / "Table.png"))
         
         self.boton_score = Button_Image(self._slave, x, y, 255, 100, 50, 50, 
-                                        r"juego segundo parcial\Mi Pygame\Material_UI\Recursos\Menu_BTN.png", self.btn_tabla_click, "")
+                                        str(RUTA_RECURSOS_UI / "Menu_BTN.png"), self.btn_tabla_click, "")
         
-        self.btn_jugar = Button_Image(self._slave, x,y, 325,100, 50,50, r"juego segundo parcial\Mi Pygame\Material_UI\Recursos\play.png",self.btn_jugar_click,"")
+        self.btn_jugar = Button_Image(self._slave, x,y, 325,100, 50,50, str(RUTA_RECURSOS_UI / "play.png"),self.btn_jugar_click,"")
 
         self.lista_widgets.append(self.txt_nombre)
         self.lista_widgets.append(self.boton_play)
@@ -111,7 +112,7 @@ class FormPrueba(Form):
                                    color_background = (220, 0, 220),
                                    color_border = (255, 255, 255),
                                    active = True,
-                                   path_image = r"juego segundo parcial\Mi Pygame\Material_UI\Recursos\Window.png",
+                                   path_image = str(RUTA_RECURSOS_UI / "Window.png"),
                                    scoreboard = diccionario,
                                    margen_x = 10,
                                    margen_y = 100,
@@ -121,6 +122,6 @@ class FormPrueba(Form):
 
 
     def btn_jugar_click(self, param):
-        frm_jugar = FormMenuPlay(self._master, self._master.get_width() /2 -250,self._master.get_height() /2 -250, 500,500, (220,0,220),(255,255,255),1,True,r"juego segundo parcial\Mi Pygame\Material_UI\Recursos\Window.png")
+        frm_jugar = FormMenuPlay(self._master, self._master.get_width() /2 -250,self._master.get_height() /2 -250, 500,500, (220,0,220),(255,255,255),1,True,str(RUTA_RECURSOS_UI / "Window.png"))
         self.show_dialog(frm_jugar)
 
