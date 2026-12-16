@@ -1,9 +1,9 @@
 import pygame, sys
 from rutas import RUTA_SPRITES, ruta_sprite
-from Configuraciones import renderizar_texto, dic_sonidos_booger,pausar,mostrar_intro,generar_csv
-from Boton_pausa import Boton_pausa
-from Boton_volumen import Boton_volumen
-from Boton_home import Boton_home
+from configuraciones import renderizar_texto, dic_sonidos_booger,pausar,mostrar_intro,generar_csv
+from interfaces.componentes.boton_pausa import Boton_pausa
+from interfaces.componentes.boton_volumen import Boton_volumen
+from interfaces.componentes.boton_home import Boton_home
 from niveles.nivel_uno import Nivel_uno
 from niveles.nivel_dos import Nivel_dos
 from niveles.nivel_tres import Nivel_tres

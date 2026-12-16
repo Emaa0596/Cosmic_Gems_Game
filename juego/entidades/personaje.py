@@ -1,5 +1,5 @@
 import pygame
-from Configuraciones import *
+from configuraciones import *
 from entidades.items import *
 from entidades.disparo import Disparo
 

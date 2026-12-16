@@ -1,6 +1,6 @@
 import pygame
 from rutas import RUTA_SPRITES, ruta_sprite
-from Configuraciones import dic_sonidos_enemigos
+from configuraciones import dic_sonidos_enemigos
 
 class Disparo():
     def __init__(self, x, y, direccion:str) -> None:

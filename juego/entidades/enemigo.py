@@ -1,6 +1,6 @@
 import pygame
 from rutas import RUTA_SPRITES, ruta_sprite
-from Configuraciones import *
+from configuraciones import *
 import random
 from entidades.personaje import Personaje,Disparo
 from entidades.plataforma import *

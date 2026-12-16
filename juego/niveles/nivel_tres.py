@@ -1,7 +1,7 @@
 import pygame
 from rutas import RUTA_SPRITES, ruta_sprite
 from niveles.nivel import *
-from Configuraciones import *
+from configuraciones import *
 
 
 class Nivel_tres(Nivel):

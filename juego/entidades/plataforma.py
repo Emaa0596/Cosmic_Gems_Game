@@ -1,6 +1,6 @@
 import pygame
 from rutas import RUTA_SPRITES, ruta_sprite
-from Configuraciones import obtener_rectangulos
+from configuraciones import obtener_rectangulos
 from entidades.items import *
 import random
 #from entidades.personaje import personaje_principal

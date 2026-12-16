@@ -1,7 +1,7 @@
 import pygame,sys
 from rutas import RUTA_SPRITES, RUTA_RECURSOS_UI, ruta_sprite
-from Boton import Boton
-from Configuraciones import renderizar_texto
+from interfaces.componentes.boton import Boton
+from configuraciones import renderizar_texto
 
 class Boton_home(Boton):
     def __init__(self, pantalla: pygame.Surface, path_imagen: str, tamaño: tuple, posicion: tuple, path_imagen_click=""):

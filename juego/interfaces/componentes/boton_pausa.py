@@ -1,6 +1,6 @@
 import pygame, sys
-from Configuraciones import renderizar_texto
-from Boton import Boton 
+from configuraciones import renderizar_texto
+from interfaces.componentes.boton import Boton 
 
 class Boton_pausa(Boton):
     def __init__(self, pantalla: pygame.Surface, path_imagen: str, tamaño: tuple, posicion:tuple, path_imagen_click=""):

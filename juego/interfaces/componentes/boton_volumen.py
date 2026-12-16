@@ -1,5 +1,5 @@
 import pygame, sys
-from Boton import Boton
+from interfaces.componentes.boton import Boton
 
 class Boton_volumen(Boton):
     def __init__(self, pantalla, path_imagen: str, tamaño: tuple, posicion: tuple, path_imagen_click=""):
