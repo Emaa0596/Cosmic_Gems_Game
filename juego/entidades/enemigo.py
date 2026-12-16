@@ -2,8 +2,8 @@ import pygame
 from rutas import RUTA_SPRITES, ruta_sprite
 from Configuraciones import *
 import random
-from Class_personaje import Personaje,Disparo
-from Class_plataforma import *
+from entidades.personaje import Personaje,Disparo
+from entidades.plataforma import *
 
 class Enemigo(Personaje):
     def __init__(self, tamaño: tuple, animaciones: dict, posicion_inicial: tuple, velocidad: int, que_enemigo:str):

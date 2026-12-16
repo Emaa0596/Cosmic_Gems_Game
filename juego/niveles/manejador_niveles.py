@@ -1,6 +1,6 @@
-from nivel_uno import Nivel_uno
-from nivel_dos import Nivel_dos
-from nivel_tres import Nivel_tres
+from niveles.nivel_uno import Nivel_uno
+from niveles.nivel_dos import Nivel_dos
+from niveles.nivel_tres import Nivel_tres
 
 class Manejador_niveles:
     def __init__(self, pantalla):

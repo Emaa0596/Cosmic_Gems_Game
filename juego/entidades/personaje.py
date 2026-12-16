@@ -1,7 +1,7 @@
 import pygame
 from Configuraciones import *
-from Items import *
-from Class_disparo import Disparo
+from entidades.items import *
+from entidades.disparo import Disparo
 
 class Personaje:
     def __init__(self, tamaño:tuple, animaciones:dict , posicion_inicial:tuple, velocidad:int):

@@ -1,9 +1,9 @@
 import pygame
 from rutas import RUTA_SPRITES, ruta_sprite
 from Configuraciones import obtener_rectangulos
-from Items import *
+from entidades.items import *
 import random
-#from Class_personaje import personaje_principal
+#from entidades.personaje import personaje_principal
 
 ANCHO = 1300
 ALTO = 600

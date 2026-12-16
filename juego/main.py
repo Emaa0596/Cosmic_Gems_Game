@@ -4,9 +4,9 @@ from Configuraciones import renderizar_texto, dic_sonidos_booger,pausar,mostrar_
 from Boton_pausa import Boton_pausa
 from Boton_volumen import Boton_volumen
 from Boton_home import Boton_home
-from nivel_uno import Nivel_uno
-from nivel_dos import Nivel_dos
-from nivel_tres import Nivel_tres
+from niveles.nivel_uno import Nivel_uno
+from niveles.nivel_dos import Nivel_dos
+from niveles.nivel_tres import Nivel_tres
 
 
 ANCHO = 1300

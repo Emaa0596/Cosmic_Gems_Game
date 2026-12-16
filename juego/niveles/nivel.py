@@ -1,6 +1,6 @@
 import pygame,random
-#from Class_enemigo import *
-from Class_enemigo import *
+#from entidades.enemigo import *
+from entidades.enemigo import *
 
 
 class Nivel:
