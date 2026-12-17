@@ -1,5 +1,6 @@
 import pygame
-from rutas import RUTA_SPRITES, RUTA_FONDOS, RUTA_SONIDOS,ruta_sprite
+from pathlib import Path
+from rutas import RUTA_SPRITES, RUTA_FONDOS, RUTA_SONIDOS,RUTA_PROTAGONISTA,ruta_sprite
 pygame.init()
 pygame.font.init()
 
@@ -21,6 +22,17 @@ def girar_imagenes(lista:list,flip_x,flip_y):
     for imagen in lista:
         lista_girada.append(pygame.transform.flip(imagen,flip_x,flip_y))
     return lista_girada
+
+def cargar_animacion(ruta: Path) -> list[pygame.Surface]:
+    archivos = sorted(
+        ruta.glob("*.png"),
+        key=lambda archivo: (0, int(archivo.stem)) if archivo.stem.isdecimal() else (1, archivo.stem)
+    )
+
+    if not archivos:
+        raise FileNotFoundError(f"No se encontraron sprites en: {ruta}")
+
+    return [pygame.image.load(str(archivo)) for archivo in archivos]
 
 def obtener_rectangulos(principal:pygame.Rect)-> dict:
     diccionario = {}
@@ -82,97 +94,44 @@ def generar_csv(score:str,path:str):
         archivo.write(score)
     return True
 
-personaje_camina = [ pygame.image.load(RUTA_SPRITES / "Caminando" / "1.png"),
-                     pygame.image.load(RUTA_SPRITES / "Caminando" / "2.png"),
-                     pygame.image.load(RUTA_SPRITES / "Caminando" / "3.png"),
-                     pygame.image.load(RUTA_SPRITES / "Caminando" / "4.png"),
-                     pygame.image.load(RUTA_SPRITES / "Caminando" / "5.png"),
-                     pygame.image.load(RUTA_SPRITES / "Caminando" / "6.png"),
-                     pygame.image.load(RUTA_SPRITES / "Caminando" / "7.png"),
-                     pygame.image.load(RUTA_SPRITES / "Caminando" / "8.png"),
-                     pygame.image.load(RUTA_SPRITES / "Caminando" / "9.png"),
-                     pygame.image.load(RUTA_SPRITES / "Caminando" / "10.png"),
-                     pygame.image.load(RUTA_SPRITES / "Caminando" / "11.png"),
-                     pygame.image.load(RUTA_SPRITES / "Caminando" / "12.png"),
-                     pygame.image.load(RUTA_SPRITES / "Caminando" / "13.png"),
-                     pygame.image.load(RUTA_SPRITES / "Caminando" / "14.png"),
-                     pygame.image.load(RUTA_SPRITES / "Caminando" / "15.png"),
-                     pygame.image.load(RUTA_SPRITES / "Caminando" / "16.png"),
-                     pygame.image.load(RUTA_SPRITES / "Caminando" / "17.png"),
-                     pygame.image.load(RUTA_SPRITES / "Caminando" / "18.png"),
-                     pygame.image.load(RUTA_SPRITES / "Caminando" / "19.png"),
-                     pygame.image.load(RUTA_SPRITES / "Caminando" / "20.png")]
+# Animaciones del protagonista
 
+personaje_quieto = cargar_animacion(RUTA_PROTAGONISTA / "quieto")
+personaje_quieto_izquierda = girar_imagenes(personaje_quieto, True, False)
+
+personaje_camina = cargar_animacion(RUTA_PROTAGONISTA / "caminando")
 personaje_camina_izquierda = girar_imagenes(personaje_camina, True, False)
-personaje_quieto = [pygame.image.load(ruta_sprite(r"Animado\2.png"))]
-personaje_salta = [pygame.image.load(ruta_sprite(r"Saltando\4.png"))]
-personaje_salta_izquierda = girar_imagenes(personaje_salta,True,False)
-personaje_agachado =[pygame.image.load(ruta_sprite(r"Agachado\2.png"))]
-personaje_vuela = [pygame.image.load(ruta_sprite(r"vuela\vuela.png"))]
-personaje_vuela_izquierda = girar_imagenes(personaje_vuela,True,False)
-personaje_vuela_arriba = [pygame.image.load(ruta_sprite(r"vuela\vuela_arriba.png"))]
-personaje_tira_poder = [pygame.image.load(ruta_sprite(r"Tira_poder\0.png")),
-                        pygame.image.load(ruta_sprite(r"Tira_poder\0.png")),
-                        pygame.image.load(ruta_sprite(r"Tira_poder\0.png")),
-                        pygame.image.load(ruta_sprite(r"Tira_poder\0.png")),
-                        pygame.image.load(ruta_sprite(r"Tira_poder\1.png")),
-                        pygame.image.load(ruta_sprite(r"Tira_poder\1.png")),
-                        pygame.image.load(ruta_sprite(r"Tira_poder\1.png")),
-                        pygame.image.load(ruta_sprite(r"Tira_poder\2.png")),
-                        pygame.image.load(ruta_sprite(r"Tira_poder\2.png")),
-                        pygame.image.load(ruta_sprite(r"Tira_poder\2.png")),
-                        pygame.image.load(ruta_sprite(r"Tira_poder\2.png")),
-                        pygame.image.load(ruta_sprite(r"Tira_poder\2.png")),
-                        pygame.image.load(ruta_sprite(r"Tira_poder\2.png")),
-                        pygame.image.load(ruta_sprite(r"Tira_poder\2.png")),
-                        pygame.image.load(ruta_sprite(r"Tira_poder\2.png")),
-                        pygame.image.load(ruta_sprite(r"Tira_poder\2.png")),
-                        pygame.image.load(ruta_sprite(r"Tira_poder\2.png")),
-                        pygame.image.load(ruta_sprite(r"Tira_poder\3.png")),
-                        pygame.image.load(ruta_sprite(r"Tira_poder\3.png")),
-                        pygame.image.load(ruta_sprite(r"Tira_poder\3.png")),
-                        pygame.image.load(ruta_sprite(r"Tira_poder\3.png")),
-                        pygame.image.load(ruta_sprite(r"Tira_poder\3.png")),
-                        pygame.image.load(ruta_sprite(r"Tira_poder\4.png")),
-                        pygame.image.load(ruta_sprite(r"Tira_poder\4.png")),
-                        pygame.image.load(ruta_sprite(r"Tira_poder\4.png")),
-                        pygame.image.load(ruta_sprite(r"Tira_poder\4.png"))]
 
-personaje_herido = [pygame.image.load(ruta_sprite(r"Muriendo\1.png")),
-                    pygame.image.load(ruta_sprite(r"Muriendo\0.png")),
-                    pygame.image.load(ruta_sprite(r"Muriendo\0.png")),
-                    pygame.image.load(ruta_sprite(r"Muriendo\0.png")),
-                    pygame.image.load(ruta_sprite(r"Muriendo\0.png")),
-                    pygame.image.load(ruta_sprite(r"Muriendo\0.png")),
-                    pygame.image.load(ruta_sprite(r"Muriendo\0.png")),
-                    pygame.image.load(ruta_sprite(r"Muriendo\0.png")),
-                    pygame.image.load(ruta_sprite(r"Muriendo\0.png")),
-                    pygame.image.load(ruta_sprite(r"Muriendo\0.png")),
-                    pygame.image.load(ruta_sprite(r"Muriendo\0.png")),
-                    pygame.image.load(ruta_sprite(r"Muriendo\0.png")),
-                    pygame.image.load(ruta_sprite(r"Muriendo\0.png")),
-                    pygame.image.load(ruta_sprite(r"Muriendo\0.png")),
-                    pygame.image.load(ruta_sprite(r"Muriendo\0.png")),
-                    pygame.image.load(ruta_sprite(r"Muriendo\0.png")),
-                    pygame.image.load(ruta_sprite(r"Muriendo\0.png")),
-                    pygame.image.load(ruta_sprite(r"Muriendo\0.png"))]
+personaje_salta = cargar_animacion(RUTA_PROTAGONISTA / "saltando_derecha")
+personaje_salta_izquierda = girar_imagenes(personaje_salta, True, False)
 
-personaje_gana = [pygame.image.load(ruta_sprite(r"gana\gana.png"))]
-personaje_quieto_izquierda = girar_imagenes(personaje_quieto,True,False)
-diccionario_personaje = {}
-diccionario_personaje["quieto"] = personaje_quieto
-diccionario_personaje["quieto_izquierda"] = personaje_quieto_izquierda
-diccionario_personaje["camina"] = personaje_camina
-diccionario_personaje["camina_izquierda"] = personaje_camina_izquierda
-diccionario_personaje["salta"] = personaje_salta
-diccionario_personaje["salta_izquierda"] = personaje_salta_izquierda
-diccionario_personaje["agachado"] = personaje_agachado
-diccionario_personaje["vuela"] = personaje_vuela
-diccionario_personaje["vuela_izquierda"] = personaje_vuela_izquierda
-diccionario_personaje["vuela_arriba"] = personaje_vuela_arriba
-diccionario_personaje["tira_poder"] = personaje_tira_poder
-diccionario_personaje["herido"] = personaje_herido
-diccionario_personaje["gana"] = personaje_gana
+personaje_agachado = cargar_animacion(RUTA_PROTAGONISTA / "agachado")
+
+personaje_tira_poder = cargar_animacion(RUTA_PROTAGONISTA / "disparando")
+
+personaje_herido = cargar_animacion(RUTA_PROTAGONISTA / "muriendo")
+
+personaje_vuela = [
+    pygame.image.load(RUTA_PROTAGONISTA / "volando" / "vuela.png")
+]
+personaje_vuela_izquierda = girar_imagenes(personaje_vuela, True, False)
+
+
+# Diccionario de animaciones
+
+diccionario_personaje = {
+    "quieto": personaje_quieto,
+    "quieto_izquierda": personaje_quieto_izquierda,
+    "camina": personaje_camina,
+    "camina_izquierda": personaje_camina_izquierda,
+    "salta": personaje_salta,
+    "salta_izquierda": personaje_salta_izquierda,
+    "agachado": personaje_agachado,
+    "vuela": personaje_vuela,
+    "vuela_izquierda": personaje_vuela_izquierda,
+    "tira_poder": personaje_tira_poder,
+    "herido": personaje_herido
+}
 
 goblin_camina = [pygame.image.load(ruta_sprite(r"Enemigo_goblin\0.png")),
                  pygame.image.load(ruta_sprite(r"Enemigo_goblin\1.png")),

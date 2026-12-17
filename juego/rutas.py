@@ -11,6 +11,8 @@ RUTA_BOTONES = RUTA_SPRITES / "botones"
 RUTA_PLATAFORMAS = RUTA_SPRITES / "plataformas"
 RUTA_FUENTES = RUTA_SPRITES / "fuentes"
 RUTA_TRAMPAS = RUTA_SPRITES / "trampas"
+RUTA_PERSONAJES = RUTA_SPRITES / "personajes"
+RUTA_PROTAGONISTA = RUTA_PERSONAJES / "protagonista"
 
 # Recursos de la interfaz
 RUTA_INTERFAZ = RUTA_BASE / "interfaces"
