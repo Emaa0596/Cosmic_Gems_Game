@@ -11,8 +11,10 @@ class Personaje:
         self.puntaje = 0
         self.cantidad_gemas = 0
         #animaciones
-        self.animaciones = animaciones
-        self.animaciones = reescalar_imagenes(self.animaciones,*tamaño)
+        if animaciones is diccionario_personaje:
+            self.animaciones = reescalar_protagonista(animaciones, *tamaño)
+        else:
+            self.animaciones = reescalar_imagenes(animaciones, *tamaño)
         self.que_hace = "quieto"
         self.contador_pasos = 0 
         #gravedad y salto
@@ -23,7 +25,7 @@ class Personaje:
         self.desplazamiento_y = 0
 
         self.velocidad = velocidad
-        self.rectangulo_principal = animaciones["quieto"][0].get_rect()
+        self.rectangulo_principal = self.animaciones["quieto"][0].get_rect()
         self.rectangulo_principal.x = posicion_inicial[0]
         self.rectangulo_principal.y = posicion_inicial[1]
         #hitbox

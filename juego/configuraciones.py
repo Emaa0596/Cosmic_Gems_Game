@@ -17,6 +17,68 @@ def reescalar_imagenes(diccionario_personaje:dict, ancho,alto):
                 diccionario_personaje[clave][i] = pygame.transform.scale(imagen,(ancho,alto))
     return diccionario_personaje
 
+def reescalar_protagonista(animaciones: dict, ancho: int, alto: int) -> dict:
+    claves = (
+        "quieto", "quieto_izquierda",
+        "camina", "camina_izquierda",
+        "salta", "salta_izquierda"
+    )
+
+    fotogramas = [
+        imagen.get_bounding_rect()
+        for clave in claves
+        for imagen in animaciones[clave]
+    ]
+
+    limite_superior = min(rect.top for rect in fotogramas)
+    limite_inferior = max(rect.bottom for rect in fotogramas)
+    altura_comun = limite_inferior - limite_superior
+    ancho_maximo = max(rect.width for rect in fotogramas)
+
+    zona_interior = pygame.Rect(2, 0, ancho - 4, alto)
+
+    altura_maxima = max(rect.height for rect in fotogramas)
+
+    escala = min(
+        zona_interior.width / ancho_maximo,
+        zona_interior.height / altura_maxima
+    )
+    resultado = {}
+
+    for clave, secuencia in animaciones.items():
+        resultado[clave] = []
+
+        for imagen in secuencia:
+            if clave in claves:
+                limites = imagen.get_bounding_rect()
+
+                recorte = imagen.subsurface(limites)
+
+                tamaño = (
+                    round(recorte.get_width() * escala),
+                    round(recorte.get_height() * escala)
+                )
+
+                sprite = pygame.transform.scale(recorte, tamaño)
+                lienzo = pygame.Surface((ancho, alto), pygame.SRCALPHA)
+
+                limites_visibles = sprite.get_bounding_rect()
+
+                posicion = (
+                    ancho // 2 - limites_visibles.centerx,
+                    alto - limites_visibles.bottom
+                )
+
+                lienzo.blit(sprite, posicion)
+                resultado[clave].append(lienzo)
+
+            else:
+                resultado[clave].append(
+                    pygame.transform.scale(imagen, (ancho, alto))
+                )
+
+    return resultado
+
 def girar_imagenes(lista:list,flip_x,flip_y):
     lista_girada = []
     for imagen in lista:

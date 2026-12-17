@@ -9,7 +9,7 @@ class Nivel_uno(Nivel):
         #PANTALLA
         W = pantalla.get_width()
         H = pantalla.get_height()
-        fondo = pygame.image.load(ruta_sprite(r"Fondos\5_sin_marca.jpg"))
+        fondo = pygame.image.load(ruta_sprite(r"Fondos\fondo_N1.png"))
         fondo = pygame.transform.scale(fondo,(W,H))
         mi_personaje = Personaje((70,90),diccionario_personaje,(100,400),10)
         musica = ruta_sprite(r"sonidos\1.wav")
